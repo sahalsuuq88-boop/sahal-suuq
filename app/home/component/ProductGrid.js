@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useContext, useState } from "react";
+import { useEffect, useContext, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
   Heart,
   Star,
   ImageOff,
   ChevronRight,
+  ChevronLeft,
 } from "lucide-react";
 
 import useProducts from "../../hook/useProducts";
@@ -17,6 +18,7 @@ import { ShopContext } from "../../ShopContext";
 export default function ProductGrid() {
   const router = useRouter();
   const context = useContext(ShopContext);
+  const categoryScrollRef = useRef(null);
 
   const [activeCategory, setActiveCategory] = useState("ALL");
 
@@ -43,6 +45,15 @@ export default function ProductGrid() {
     getProducts();
     getCategories();
   }, []);
+
+  const scrollCategories = (direction) => {
+    if (!categoryScrollRef.current) return;
+    const scrollAmount = 250;
+    categoryScrollRef.current.scrollBy({
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth",
+    });
+  };
 
   const productList = Array.isArray(products)
     ? products
@@ -171,7 +182,6 @@ export default function ProductGrid() {
   return (
     <section className="w-full bg-[#FDFBF7] px-4 py-14 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-
         {/* HEADER */}
         <div className="mb-7">
           <span className="text-[11px] font-extrabold tracking-[0.22em] text-[#C8A96E]">
@@ -184,57 +194,83 @@ export default function ProductGrid() {
         </div>
 
         {/* CATEGORIES */}
-        <div className="mb-8 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+        <div className="relative mb-8 flex items-center">
           <button
-            onClick={() => setActiveCategory("ALL")}
-            className={`shrink-0 rounded-full px-5 py-2.5 text-xs font-bold transition ${
-              activeCategory === "ALL"
-                ? "bg-[#2D2417] text-white shadow-md"
-                : "border border-[#E8E3DA] bg-white text-[#2D2417] hover:bg-[#F4F1EB]"
-            }`}
+            type="button"
+            onClick={() => scrollCategories("left")}
+            aria-label="Scroll categories left"
+            className="mr-2 hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8E3DA] bg-white text-[#2D2417] shadow-sm transition hover:bg-[#F4F1EB] sm:flex"
           >
-            ALL
+            <ChevronLeft size={18} />
           </button>
 
-          {categoryList.map((category) => {
-            const active =
-              String(activeCategory) ===
-              String(category?._id);
+          <div
+            ref={categoryScrollRef}
+            className="flex gap-2 overflow-x-auto py-1 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveCategory("ALL")}
+              className={`shrink-0 rounded-full px-5 py-2.5 text-xs font-bold transition ${
+                activeCategory === "ALL"
+                  ? "bg-[#2D2417] text-white shadow-md"
+                  : "border border-[#E8E3DA] bg-white text-[#2D2417] hover:bg-[#F4F1EB]"
+              }`}
+            >
+              ALL
+            </button>
 
-            return (
-              <button
-                key={category?._id}
-                onClick={() =>
-                  setActiveCategory(category?._id)
-                }
-                className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold capitalize transition ${
-                  active
-                    ? "bg-[#2D2417] text-white shadow-md"
-                    : "border border-[#E8E3DA] bg-white text-[#2D2417] hover:bg-[#F4F1EB]"
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  {category?.image ? (
-                    <img
-                      src={category.image}
-                      alt={category?.name || "Category"}
-                      className="h-7 w-7 rounded-full object-cover"
-                    />
-                  ) : (
-                    <div className="h-7 w-7 rounded-full bg-[#F4F1EB]" />
-                  )}
+            {categoryList.map((category) => {
+              const active =
+                String(activeCategory) ===
+                String(category?._id);
 
-                  <span>{category?.name}</span>
-                </div>
-              </button>
-            );
-          })}
+              return (
+                <button
+                  type="button"
+                  key={category?._id}
+                  onClick={() =>
+                    setActiveCategory(category?._id)
+                  }
+                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold capitalize transition ${
+                    active
+                      ? "bg-[#2D2417] text-white shadow-md"
+                      : "border border-[#E8E3DA] bg-white text-[#2D2417] hover:bg-[#F4F1EB]"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    {category?.image ? (
+                      <img
+                        src={category.image}
+                        alt={category?.name || "Category"}
+                        className="h-7 w-7 rounded-full object-cover"
+                      />
+                    ) : (
+                      <div className="h-7 w-7 rounded-full bg-[#F4F1EB]" />
+                    )}
+
+                    <span>{category?.name}</span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollCategories("right")}
+            aria-label="Scroll categories right"
+            className="ml-2 hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E8E3DA] bg-white text-[#2D2417] shadow-sm transition hover:bg-[#F4F1EB] sm:flex"
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
 
         {/* SEE ALL */}
         {filteredProducts.length > 4 && (
           <div className="mb-6 flex justify-end">
             <button
+              type="button"
               onClick={() => router.push("/shop")}
               className="flex items-center gap-1 text-sm font-bold text-[#2D2417] transition hover:text-[#C8A96E]"
             >
@@ -279,6 +315,7 @@ export default function ProductGrid() {
 
                   {/* WISHLIST */}
                   <button
+                    type="button"
                     onClick={() =>
                       handleWishlist(product)
                     }
@@ -340,7 +377,7 @@ export default function ProductGrid() {
 
                   {/* UNITS */}
                   {units.length > 0 && (
-                    <div className="mt-3 flex flex-col gap-2 ">
+                    <div className="mt-3 flex flex-col gap-2">
                       <p className="mb-2 text-[10px] font-bold text-[#777]">
                         Choose unit
                       </p>
@@ -383,6 +420,7 @@ export default function ProductGrid() {
                     </strong>
 
                     <button
+                      type="button"
                       onClick={() =>
                         handleAddToCart(product)
                       }
