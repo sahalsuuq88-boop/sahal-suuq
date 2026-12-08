@@ -271,7 +271,7 @@ export default function ProductGrid() {
           <div className="mb-6 flex justify-end">
             <button
               type="button"
-              onClick={() => router.push("/shop")}
+              onClick={() => router.push("/home/shop")}
               className="flex items-center gap-1 text-sm font-bold text-[#2D2417] transition hover:text-[#C8A96E]"
             >
               See All
