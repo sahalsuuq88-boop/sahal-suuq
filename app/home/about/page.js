@@ -309,7 +309,7 @@ export default function About() {
         ========================= */}
 
         <p className="py-7 text-center text-[10px] tracking-wide text-stone-400">
-          SAHAL SUUQ • Premium Digital Commerce
+          HEL SUUQ • Premium Digital Commerce
         </p>
 
       </div>

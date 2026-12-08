@@ -136,7 +136,7 @@ export default function Contact() {
 
             <div className="hidden border-l border-[#E7E0D5] pb-2 pl-7 md:block">
               <p className="text-[10px] font-bold tracking-[2px] text-[#A4865A]">
-                SAHAL SUUQ
+                HEL SUUQ
               </p>
 
               <p className="mt-3 text-sm leading-7 text-[#78716C]">
@@ -514,7 +514,7 @@ export default function Contact() {
       {/* FOOTER NOTE */}
       <div className="border-t border-[#EAE5DC] py-7 text-center">
         <p className="text-[10px] font-medium tracking-[1px] text-[#A8A29E]">
-          SAHAL SUUQ © {new Date().getFullYear()} — WE'RE HERE TO HELP.
+          HEL SUUQ © {new Date().getFullYear()} — WE'RE HERE TO HELP.
         </p>
       </div>
 
