@@ -1,3 +1,4 @@
+
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -20,12 +21,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://helsuuq-market.vercel.app"),
+
+  applicationName: "HEL SUUQ",
+
   title: {
-    default: "Hel Suuq | Gurigaaga, Gaadhsii - Online Shopping Hargeisa",
-    template: "%s | Hel Suuq",
+    default: "HEL SUUQ | Gurigaaga, Gaadhsii - Online Shopping Hargeisa",
+    template: "%s | HEL SUUQ",
   },
+
   description:
     "Hel Suuq waa suuqa online-ka ah ee Hargeisa. Ka dalbo raashinka, agabka nadaafadda, iyo alaabta guriga si fudud — Gurigaaga, gaadhsii.",
+
   keywords: [
     "Hel Suuq",
     "helsuuq",
@@ -34,24 +41,64 @@ export const metadata = {
     "delivery Hargeisa",
     "Somaliland e-commerce",
   ],
-  openGraph: {
-    title: "HEL Suuq | Gurigaaga, Gaadhsii",
-    description: "Ka dalbo alaabta guriga iyo raashinka Hargeisa si fudud oo degdeg ah.",
-    url: "https://helsuuq-market.vercel.app",
-    siteName: "Hel Suuq",
-    type: "website",
+
+  alternates: {
+    canonical: "/",
   },
+
+  openGraph: {
+    title: "HEL SUUQ | Gurigaaga, Gaadhsii",
+    description:
+      "Ka dalbo alaabta guriga iyo raashinka Hargeisa si fudud oo degdeg ah.",
+    url: "https://helsuuq-market.vercel.app",
+    siteName: "HEL SUUQ",
+    locale: "so_SO",
+    type: "website",
+    images: [
+      {
+        url: "/icon.png",
+        width: 1024,
+        height: 1024,
+        alt: "HEL SUUQ Logo",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary",
+    title: "HEL SUUQ",
+    description: "Gurigaaga, Gaadhsii.",
+    images: ["/icon.png"],
+  },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "HEL SUUQ",
+  alternateName: "Hel Suuq Online",
+  url: "https://helsuuq-market.vercel.app/",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="so"
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_WEB_CLIENT_ID}>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema),
+          }}
+        />
+
+        <GoogleOAuthProvider
+          clientId={process.env.NEXT_PUBLIC_WEB_CLIENT_ID}
+        >
           <ReduxProvider>
             <ShopProvider>
               <WishlistProvider>
@@ -63,6 +110,7 @@ export default function RootLayout({ children }) {
             </ShopProvider>
           </ReduxProvider>
         </GoogleOAuthProvider>
+
       </body>
     </html>
   );
