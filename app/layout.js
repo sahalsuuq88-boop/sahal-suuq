@@ -68,7 +68,7 @@ export const metadata = {
     card: "summary",
     title: "HEL SUUQ",
     description: "Gurigaaga, Gaadhsii.",
-    images: ["/icon.png"],
+    images: ["/logo.png"],
   },
 };
 
