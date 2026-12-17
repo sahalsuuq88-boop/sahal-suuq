@@ -76,7 +76,10 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "HEL SUUQ",
-  alternateName: "Hel Suuq Online",
+  alternateName: [
+    "Hel Suuq Online",
+    "helsuuq-market.vercel.app"
+  ],
   url: "https://helsuuq-market.vercel.app/",
 };
 
