@@ -243,7 +243,7 @@ export default function CartPage() {
       );
 
       if (confirmLogin) {
-        router.push("/LoginPage");
+        router.push("/login");
       }
 
       return;
