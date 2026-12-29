@@ -191,7 +191,7 @@ export default function StoreControl() {
         );
 
         setTimeout(() => {
-          router.replace("/LoginPage");
+          router.replace("/login");
         }, 1500);
 
         return;

@@ -46,11 +46,25 @@ export const metadata = {
     canonical: "/",
   },
 
+  icons: {
+    icon: [
+      {
+        url: "/icon.png",
+        type: "image/png",
+      },
+      {
+        url: "/favicon.ico",
+        type: "image/x-icon",
+      },
+    ],
+    apple: "/icon.png",
+  },
+
   openGraph: {
     title: "HEL SUUQ | Gurigaaga, Gaadhsii",
     description:
       "Ka dalbo alaabta guriga iyo raashinka Hargeisa si fudud oo degdeg ah.",
-    url: "https://helsuuq-market.vercel.app",
+    url: "https://helsuuq-market.vercel.app/",
     siteName: "HEL SUUQ",
     locale: "so_SO",
     type: "website",
@@ -65,10 +79,10 @@ export const metadata = {
   },
 
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "HEL SUUQ",
     description: "Gurigaaga, Gaadhsii.",
-    images: ["/logo.png"],
+    images: ["/icon.png"],
   },
 };
 
@@ -76,10 +90,7 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "HEL SUUQ",
-  alternateName: [
-    "Hel Suuq Online",
-    "helsuuq-market.vercel.app"
-  ],
+  alternateName: "Hel Suuq Online",
   url: "https://helsuuq-market.vercel.app/",
 };
 
