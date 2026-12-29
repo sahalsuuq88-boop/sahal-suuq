@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 const API_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL|| "http://localhost:5000";
+  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000";
 
 const DEFAULT_MESSAGE =
   "HEL SUUQ is currently closed. Please come back later.";
@@ -111,7 +111,7 @@ export default function StoreControl() {
       if (!response.ok) {
         throw new Error(
           data.message ||
-            "Failed to load store status",
+          "Failed to load store status",
         );
       }
 
@@ -153,7 +153,7 @@ export default function StoreControl() {
       showAlert(
         "Error",
         error.message ||
-          "Unable to load store status.",
+        "Unable to load store status.",
         "error",
       );
     } finally {
@@ -231,7 +231,7 @@ export default function StoreControl() {
         if (!response.ok || !data.success) {
           throw new Error(
             data.message ||
-              "Failed to open the store",
+            "Failed to open the store",
           );
         }
 
@@ -317,7 +317,7 @@ export default function StoreControl() {
       if (!response.ok || !data.success) {
         throw new Error(
           data.message ||
-            "Failed to close the store",
+          "Failed to close the store",
         );
       }
 
@@ -325,12 +325,12 @@ export default function StoreControl() {
 
       setMessage(
         data.settings?.message ||
-          finalMessage,
+        finalMessage,
       );
 
       setReason(
         data.settings?.reason ||
-          finalReason,
+        finalReason,
       );
 
       if (data.settings?.closedUntil) {
@@ -363,7 +363,7 @@ export default function StoreControl() {
       showAlert(
         "Error",
         error.message ||
-          "Failed to update store status.",
+        "Failed to update store status.",
         "error",
       );
     } finally {
@@ -439,10 +439,13 @@ export default function StoreControl() {
     if (saving) return;
 
     if (isStoreOpen) {
-      handleCloseStore();
-    } else {
-      handleOpenStore();
+      setIsStoreOpen(false);
+      setReason("");
+      setMessage(DEFAULT_MESSAGE);
+      return;
     }
+
+    handleOpenStore();
   };
 
   // ==========================================
@@ -540,11 +543,10 @@ export default function StoreControl() {
           {/* STATUS CARD */}
 
           <div
-            className={`mb-4 flex gap-4 rounded-2xl border p-5 ${
-              isStoreOpen
+            className={`mb-4 flex gap-4 rounded-2xl border p-5 ${isStoreOpen
                 ? "border-[#C5E7D1] bg-[#EDF8F1]"
                 : "border-[#F1CCCC] bg-[#FFF0F0]"
-            }`}
+              }`}
           >
             <div className="flex items-center justify-center">
               {isStoreOpen ? (
@@ -566,11 +568,10 @@ export default function StoreControl() {
               </p>
 
               <h2
-                className={`mt-1 text-lg font-extrabold ${
-                  isStoreOpen
+                className={`mt-1 text-lg font-extrabold ${isStoreOpen
                     ? "text-[#16834D]"
                     : "text-[#C62828]"
-                }`}
+                  }`}
               >
                 {isStoreOpen
                   ? "HEL SUUQ is OPEN"
@@ -615,22 +616,19 @@ export default function StoreControl() {
               type="button"
               disabled={saving}
               onClick={handleSwitchChange}
-              className={`relative h-7 w-12 rounded-full transition ${
-                isStoreOpen
+              className={`relative h-7 w-12 rounded-full transition ${isStoreOpen
                   ? "bg-[#0B3B24]"
                   : "bg-gray-300"
-              } ${
-                saving
+                } ${saving
                   ? "cursor-not-allowed opacity-60"
                   : ""
-              }`}
+                }`}
             >
               <span
-                className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${
-                  isStoreOpen
+                className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${isStoreOpen
                     ? "left-6"
                     : "left-1"
-                }`}
+                  }`}
               />
             </button>
           </div>
@@ -707,11 +705,11 @@ export default function StoreControl() {
 
                             {reason ===
                               item && (
-                              <Check
-                                size={19}
-                                className="text-[#0B3B24]"
-                              />
-                            )}
+                                <Check
+                                  size={19}
+                                  className="text-[#0B3B24]"
+                                />
+                              )}
                           </button>
                         ),
                       )}
@@ -864,11 +862,10 @@ export default function StoreControl() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
             <div
-              className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full ${
-                confirmType === "close"
+              className={`mb-4 flex h-12 w-12 items-center justify-center rounded-full ${confirmType === "close"
                   ? "bg-red-100"
                   : "bg-green-100"
-              }`}
+                }`}
             >
               {confirmType === "close" ? (
                 <Lock className="text-red-600" />
@@ -901,11 +898,10 @@ export default function StoreControl() {
 
               <button
                 onClick={confirmAction}
-                className={`rounded-xl px-4 py-2.5 text-sm font-bold text-white ${
-                  confirmType === "close"
+                className={`rounded-xl px-4 py-2.5 text-sm font-bold text-white ${confirmType === "close"
                     ? "bg-[#C62828] hover:bg-[#A91F1F]"
                     : "bg-[#0B3B24] hover:bg-[#082D1B]"
-                }`}
+                  }`}
               >
                 {confirmType === "open"
                   ? "Open Store"
@@ -922,11 +918,10 @@ export default function StoreControl() {
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4">
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-xl">
             <div
-              className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${
-                alertModal.type === "error"
+              className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${alertModal.type === "error"
                   ? "bg-red-100"
                   : "bg-green-100"
-              }`}
+                }`}
             >
               {alertModal.type === "error" ? (
                 <Lock className="text-red-600" />
