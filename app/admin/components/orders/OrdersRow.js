@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Trash2,
   User,
@@ -14,12 +15,19 @@ export default function OrdersRow({
   remove,
   getAll,
 }) {
+  const router = useRouter();
   const [deleting, setDeleting] = useState(false);
 
   const customer =
     order?.user?.name ||
     order?.shippingAddress?.fullName ||
     "Guest";
+
+  const openDetails = () => {
+    if (order?._id) {
+      router.push(`/admin/orders/${order._id}`);
+    }
+  };
 
   const changeStatus = async (newStatus) => {
     try {
@@ -31,31 +39,28 @@ export default function OrdersRow({
     } catch (error) {
       console.log(
         "Status update error:",
-        error?.response?.data ||
-          error?.message
+        error?.response?.data || error?.message
       );
     }
   };
 
-  const handleRemove = async () => {
+  const handleRemove = async (e) => {
+    e.stopPropagation();
+
     const confirmed = window.confirm(
-      `Are you sure you want to delete order #${order?._id?.slice(
-        -8
-      )}?`
+      `Are you sure you want to delete order #${order?._id?.slice(-8)}?`
     );
 
     if (!confirmed) return;
 
     try {
       setDeleting(true);
-
       await remove(order._id);
       await getAll();
     } catch (error) {
       console.log(
         "Delete order error:",
-        error?.response?.data ||
-          error?.message
+        error?.response?.data || error?.message
       );
     } finally {
       setDeleting(false);
@@ -63,7 +68,18 @@ export default function OrdersRow({
   };
 
   return (
-    <div className="rounded-2xl border border-[#F0EEEB] bg-white p-4 md:p-5">
+    <div
+      role="link"
+      tabIndex={0}
+      onClick={openDetails}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openDetails();
+        }
+      }}
+      className="cursor-pointer rounded-2xl border border-[#F0EEEB] bg-white p-4 transition hover:border-[#0B3B24]/30 hover:shadow-md md:p-5"
+    >
       {/* TOP */}
       <div className="flex items-start justify-between">
         <div>
@@ -73,12 +89,9 @@ export default function OrdersRow({
 
           <div className="mt-1 flex items-center gap-1.5 text-xs text-[#999]">
             <CalendarDays size={13} />
-
             <span>
               {order?.createdAt
-                ? new Date(
-                    order.createdAt
-                  ).toLocaleDateString()
+                ? new Date(order.createdAt).toLocaleDateString()
                 : "No date"}
             </span>
           </div>
@@ -121,46 +134,36 @@ export default function OrdersRow({
 
       {/* BOTTOM */}
       <div className="grid grid-cols-2 gap-4 border-t border-[#EEEEEE] pt-4 md:grid-cols-3">
-        {/* TOTAL */}
         <div>
-          <p className="text-[11px] text-[#999]">
-            Total
-          </p>
-
+          <p className="text-[11px] text-[#999]">Total</p>
           <p className="mt-1 text-sm font-bold text-[#2D2417]">
-            $
-            {Number(
-              order?.totalPrice || 0
-            ).toFixed(2)}
+            ${Number(order?.totalPrice || 0).toFixed(2)}
           </p>
         </div>
 
-        {/* PAYMENT */}
         <div>
-          <p className="text-[11px] text-[#999]">
-            Payment
-          </p>
-
+          <p className="text-[11px] text-[#999]">Payment</p>
           <p className="mt-1 text-sm font-bold text-[#2D2417]">
-            {order?.paymentStatus ||
-              "Pending"}
+            {order?.paymentStatus || "Pending"}
           </p>
         </div>
 
-        {/* STATUS */}
-        <div className="col-span-2 md:col-span-1">
-          <p className="mb-1 text-[11px] text-[#999]">
-            Status
-          </p>
+        <div
+          className="col-span-2 md:col-span-1"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <p className="mb-1 text-[11px] text-[#999]">Status</p>
 
           <OrderStatus
-            status={
-              order?.status || "Processing"
-            }
+            status={order?.status || "Processing"}
             onChange={changeStatus}
           />
         </div>
       </div>
+
+      <p className="mt-4 text-xs font-semibold text-[#0B3B24]">
+        View order details →
+      </p>
     </div>
   );
 }

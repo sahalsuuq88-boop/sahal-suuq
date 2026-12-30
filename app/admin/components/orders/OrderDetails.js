@@ -1,99 +1,246 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { Loader2, Package, User, MapPin } from "lucide-react";
+import useOrders from "../../hook/useOrders";
 
-const order = {
-  id: "ORD-001",
-  customer: "Ahmed Ali",
-  email: "ahmed@gmail.com",
-  total: 120,
-  status: "Pending",
-  date: "2026-07-01",
-  address: "Hargeisa, Somaliland",
-  items: [
-    { name: "Nike Air Max", qty: 1, price: 120 },
-    { name: "Sock Pack", qty: 2, price: 10 },
-  ],
-};
+export function OrderDetails({ orderId }) {
+  const { getOne } = useOrders();
 
-export function OrderDetails() {
+  const [order, setOrder] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!orderId) return;
+
+    const fetchOrder = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await getOne(orderId);
+
+        const orderData =
+          response?.order ||
+          response?.data?.order ||
+          response?.data ||
+          response;
+
+        if (!orderData?._id) {
+          throw new Error("Order details not found.");
+        }
+
+        setOrder(orderData);
+      } catch (err) {
+        console.error("Fetch order details error:", err);
+
+        setError(
+          err?.response?.data?.message ||
+          err.message ||
+          "Unable to load order details."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOrder();
+  }, [orderId]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[300px] flex-col items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-[#0B3B24]" />
+        <p className="mt-3 text-sm text-gray-500">
+          Loading order details...
+        </p>
+      </div>
+    );
+  }
+
+  if (error || !order) {
+    return (
+      <div className="rounded-xl bg-white p-8 text-center">
+        <p className="font-semibold text-red-600">
+          {error || "Order not found"}
+        </p>
+      </div>
+    );
+  }
+
+  const customer =
+    order.user?.name ||
+    order.shippingAddress?.fullName ||
+    "Guest";
+
+  const email =
+    order.user?.email ||
+    order.shippingAddress?.email ||
+    "No email";
+
+  const address = order.shippingAddress || {};
+
+  const addressText =
+    typeof address === "string"
+      ? address
+      : [
+          address.street,
+          address.address,
+          address.city,
+          address.state,
+          address.country,
+        ]
+          .filter(Boolean)
+          .join(", ");
+
+  const items =
+    order.orderItems ||
+    order.items ||
+    order.products ||
+    [];
+
+  const getProductName = (item) =>
+    item.product?.name ||
+    item.product?.title ||
+    item.name ||
+    item.productName ||
+    "Product";
+
+  const getQuantity = (item) =>
+    Number(item.quantity ?? item.qty ?? 1);
+
+  const getPrice = (item) =>
+    Number(
+      item.price ??
+      item.product?.price ??
+      item.unitPrice ??
+      0
+    );
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
       {/* LEFT */}
-      <div className="lg:col-span-2 space-y-4">
-        
-        {/* Order Info */}
-        <div className="border rounded-xl p-4 space-y-2">
-          <h2 className="font-semibold">Order Info</h2>
+      <div className="space-y-4 lg:col-span-2">
 
-          <p><b>Order ID:</b> {order.id}</p>
-          <p><b>Date:</b> {order.date}</p>
+        {/* ORDER INFO */}
+        <div className="space-y-3 rounded-xl border border-[#EEEEEE] bg-white p-5">
+          <h2 className="font-bold text-[#222]">
+            Order Information
+          </h2>
 
-          {/* STATUS */}
-          <div>
+          <p className="text-sm">
+            <b>Order ID:</b> {order._id}
+          </p>
+
+          <p className="text-sm">
+            <b>Date:</b>{" "}
+            {order.createdAt
+              ? new Date(order.createdAt).toLocaleString()
+              : "No date"}
+          </p>
+
+          <p className="text-sm">
             <b>Status:</b>{" "}
-            {order.status === "Pending" && (
-              <span className="ml-2 bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs">
-                Pending
-              </span>
-            )}
-          </div>
+            <span className="font-semibold text-[#0B3B24]">
+              {order.status || "Pending"}
+            </span>
+          </p>
+
+          <p className="text-sm">
+            <b>Payment:</b>{" "}
+            {order.paymentStatus || "Pending"}
+          </p>
         </div>
 
-        {/* ITEMS */}
-        <div className="border rounded-xl p-4 space-y-2">
-          <h2 className="font-semibold">Products</h2>
+        {/* PRODUCTS */}
+        <div className="rounded-xl border border-[#EEEEEE] bg-white p-5">
+          <h2 className="mb-4 flex items-center gap-2 font-bold text-[#222]">
+            <Package size={19} />
+            Ordered Products
+          </h2>
 
-          {order.items.map((item, i) => (
-            <div
-              key={i}
-              className="flex justify-between border-b py-2"
-            >
-              <span>
-                {item.name} x {item.qty}
-              </span>
+          {items.length > 0 ? (
+            <div className="divide-y divide-gray-100">
+              {items.map((item, index) => (
+                <div
+                  key={item._id || item.product?._id || index}
+                  className="flex items-center justify-between gap-4 py-4"
+                >
+                  <div>
+                    <p className="text-sm font-semibold text-[#222]">
+                      {getProductName(item)}
+                    </p>
 
-              <span>${item.price * item.qty}</span>
+                    <p className="mt-1 text-xs text-gray-500">
+                      Quantity: {getQuantity(item)}
+                    </p>
+                  </div>
+
+                  <p className="text-sm font-bold text-[#2D2417]">
+                    $
+                    {(getPrice(item) * getQuantity(item)).toFixed(2)}
+                  </p>
+                </div>
+              ))}
             </div>
-          ))}
+          ) : (
+            <p className="py-5 text-sm text-gray-500">
+              No product information found for this order.
+            </p>
+          )}
         </div>
       </div>
 
       {/* RIGHT */}
       <div className="space-y-4">
-        
-        {/* Customer */}
-        <div className="border rounded-xl p-4 space-y-2">
-          <h2 className="font-semibold">Customer</h2>
 
-          <p>{order.customer}</p>
-          <p className="text-sm text-muted-foreground">
-            {order.email}
+        {/* CUSTOMER */}
+        <div className="space-y-3 rounded-xl border border-[#EEEEEE] bg-white p-5">
+          <h2 className="flex items-center gap-2 font-bold text-[#222]">
+            <User size={19} />
+            Customer
+          </h2>
+
+          <p className="text-sm font-semibold">{customer}</p>
+
+          <p className="break-all text-sm text-gray-500">
+            {email}
+          </p>
+
+          {order.shippingAddress?.phone && (
+            <p className="text-sm text-gray-500">
+              {order.shippingAddress.phone}
+            </p>
+          )}
+        </div>
+
+        {/* ADDRESS */}
+        <div className="space-y-3 rounded-xl border border-[#EEEEEE] bg-white p-5">
+          <h2 className="flex items-center gap-2 font-bold text-[#222]">
+            <MapPin size={19} />
+            Shipping Address
+          </h2>
+
+          <p className="text-sm leading-6 text-gray-600">
+            {addressText || "No shipping address available"}
           </p>
         </div>
 
-        {/* Address */}
-        <div className="border rounded-xl p-4">
-          <h2 className="font-semibold">Shipping Address</h2>
-          <p className="text-sm">{order.address}</p>
-        </div>
+        {/* SUMMARY */}
+        <div className="space-y-3 rounded-xl border border-[#EEEEEE] bg-white p-5">
+          <h2 className="font-bold text-[#222]">
+            Order Summary
+          </h2>
 
-        {/* Summary */}
-        <div className="border rounded-xl p-4 space-y-2">
-          <h2 className="font-semibold">Summary</h2>
+          <p className="flex justify-between text-sm">
+            <span className="text-gray-500">Total</span>
 
-          <p className="flex justify-between">
-            <span>Total</span>
-            <span className="font-bold">${order.total}</span>
+            <span className="font-bold text-[#0B3B24]">
+              ${Number(order.totalPrice || 0).toFixed(2)}
+            </span>
           </p>
-        </div>
-
-        {/* Actions */}
-        <div className="flex flex-col gap-2">
-          <Button>Mark as Shipped</Button>
-          <Button variant="outline">Mark as Delivered</Button>
-          <Button variant="destructive">Cancel Order</Button>
         </div>
       </div>
     </div>
