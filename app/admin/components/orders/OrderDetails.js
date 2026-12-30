@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Loader2, Package, User, MapPin } from "lucide-react";
-import useOrders from "../../hook/useOrders";
+import useOrders from "../../../hook/useOrders";
 
 export function OrderDetails({ orderId }) {
   const { getOne } = useOrders();
