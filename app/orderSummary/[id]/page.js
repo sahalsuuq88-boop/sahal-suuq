@@ -76,8 +76,8 @@ export default function OrderSummary() {
           {
             headers: token
               ? {
-                  Authorization: `Bearer ${token}`,
-                }
+                Authorization: `Bearer ${token}`,
+              }
               : {},
           }
         );
@@ -112,6 +112,11 @@ export default function OrderSummary() {
           response?.data;
 
         console.log("ORDER DATA:", orderData);
+
+        console.log(
+          "ORDER ITEMS DETAILS:",
+          JSON.stringify(orderData?.orderItems, null, 2)
+        );
 
         if (
           !orderData ||
@@ -173,7 +178,7 @@ export default function OrderSummary() {
         console.error(
           "GET EXCHANGE RATE ERROR:",
           error?.response?.data ||
-            error?.message
+          error?.message
         );
 
         if (mounted) {
@@ -262,8 +267,8 @@ export default function OrderSummary() {
     (sum, item) => {
       const price = Number(
         item?.selectedPrice ??
-          item?.price ??
-          0
+        item?.price ??
+        0
       );
 
       const quantity = Number(
@@ -285,7 +290,7 @@ export default function OrderSummary() {
 
   const totalPrice =
     Number.isFinite(backendTotal) &&
-    backendTotal >= 0
+      backendTotal >= 0
       ? backendTotal
       : calculatedTotal;
 
@@ -317,7 +322,7 @@ export default function OrderSummary() {
 
   const grandTotal =
     Number.isFinite(backendGrandTotal) &&
-    backendGrandTotal >= 0
+      backendGrandTotal >= 0
       ? backendGrandTotal
       : totalPrice + deliveryFee;
 
@@ -411,8 +416,8 @@ export default function OrderSummary() {
             value={
               order.createdAt
                 ? new Date(
-                    order.createdAt
-                  ).toLocaleDateString()
+                  order.createdAt
+                ).toLocaleDateString()
                 : "-"
             }
           />
@@ -425,11 +430,10 @@ export default function OrderSummary() {
             </span>
 
             <div
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-full ${
-                isPickup
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-full ${isPickup
                   ? "bg-[#F4EEE4]"
                   : "bg-[#F1EEE9]"
-              }`}
+                }`}
             >
               {isPickup ? (
                 <Store
@@ -444,11 +448,10 @@ export default function OrderSummary() {
               )}
 
               <span
-                className={`text-xs font-bold ${
-                  isPickup
+                className={`text-xs font-bold ${isPickup
                     ? "text-[#A4865A]"
                     : "text-[#2D2417]"
-                }`}
+                  }`}
               >
                 {isPickup
                   ? "Pickup"
@@ -496,9 +499,9 @@ export default function OrderSummary() {
 
                   const productName =
                     typeof product ===
-                    "object"
+                      "object"
                       ? product?.name ||
-                        "Product"
+                      "Product"
                       : "Product";
 
                   const quantity = Number(
@@ -509,8 +512,8 @@ export default function OrderSummary() {
                   // Use selectedPrice first
                   const price = Number(
                     item?.selectedPrice ??
-                      item?.price ??
-                      0
+                    item?.price ??
+                    0
                   );
 
                   const itemTotal =
@@ -645,7 +648,7 @@ export default function OrderSummary() {
             label="Delivery Fee"
             value={
               isPickup ||
-              deliveryFee === 0 ? (
+                deliveryFee === 0 ? (
                 <span className="text-green-700">
                   FREE
                 </span>
@@ -669,7 +672,7 @@ export default function OrderSummary() {
             }
             valueClass={
               isPickup ||
-              deliveryFee === 0
+                deliveryFee === 0
                 ? "text-green-700"
                 : ""
             }
@@ -697,17 +700,17 @@ export default function OrderSummary() {
 
               {(deliveryZoneName ||
                 deliveryZone) && (
-                <SummaryRow
-                  icon={
-                    <Map size={17} />
-                  }
-                  label="Delivery Zone"
-                  value={
-                    deliveryZoneName ||
-                    `Zone ${deliveryZone}`
-                  }
-                />
-              )}
+                  <SummaryRow
+                    icon={
+                      <Map size={17} />
+                    }
+                    label="Delivery Zone"
+                    value={
+                      deliveryZoneName ||
+                      `Zone ${deliveryZone}`
+                    }
+                  />
+                )}
             </>
           )}
 

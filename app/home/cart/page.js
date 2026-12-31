@@ -337,8 +337,10 @@ export default function CartPage() {
       //
       // const { create } = useOrders();
       // const response = await create(orderData);
+      
 
       const response = await api.post("/api/orders", orderData);
+      
 
       console.log("CREATE ORDER FULL RESPONSE:", response);
       console.log("CREATE ORDER RESPONSE DATA:", response.data);
@@ -395,7 +397,7 @@ Total: $${finalGrandTotal.toFixed(2)}`,
       ) {
         alert(
           errorData?.message ||
-            "HEL SUUQ is currently closed. Please come back later.",
+          "HEL SUUQ is currently closed. Please come back later.",
         );
 
         return;
@@ -404,7 +406,7 @@ Total: $${finalGrandTotal.toFixed(2)}`,
       if (err?.response?.status === 403) {
         alert(
           errorData?.message ||
-            "HEL SUUQ is currently closed. Please come back later.",
+          "HEL SUUQ is currently closed. Please come back later.",
         );
 
         return;
@@ -412,8 +414,8 @@ Total: $${finalGrandTotal.toFixed(2)}`,
 
       alert(
         errorData?.message ||
-          err?.message ||
-          "Unable to place your order. Please try again.",
+        err?.message ||
+        "Unable to place your order. Please try again.",
       );
     } finally {
       setIsProcessing(false);
@@ -644,22 +646,20 @@ Total: $${finalGrandTotal.toFixed(2)}`,
               <div className="grid grid-cols-2 gap-3">
                 <button
                   onClick={() => handleDeliveryMethod("Delivery")}
-                  className={`rounded-xl border p-4 text-center transition ${
-                    deliveryMethod === "Delivery"
-                      ? "border-[#2D2417] bg-[#2D2417] text-white"
-                      : "border-gray-200 bg-white hover:border-[#2D2417]"
-                  }`}
+                  className={`rounded-xl border p-4 text-center transition ${deliveryMethod === "Delivery"
+                    ? "border-[#2D2417] bg-[#2D2417] text-white"
+                    : "border-gray-200 bg-white hover:border-[#2D2417]"
+                    }`}
                 >
                   <Bike size={25} className="mx-auto" />
 
                   <p className="mt-2 text-sm font-bold">Delivery</p>
 
                   <p
-                    className={`mt-1 text-[11px] ${
-                      deliveryMethod === "Delivery"
-                        ? "text-gray-300"
-                        : "text-gray-500"
-                    }`}
+                    className={`mt-1 text-[11px] ${deliveryMethod === "Delivery"
+                      ? "text-gray-300"
+                      : "text-gray-500"
+                      }`}
                   >
                     To your address
                   </p>
@@ -667,22 +667,20 @@ Total: $${finalGrandTotal.toFixed(2)}`,
 
                 <button
                   onClick={() => handleDeliveryMethod("Pickup")}
-                  className={`rounded-xl border p-4 text-center transition ${
-                    deliveryMethod === "Pickup"
-                      ? "border-[#2D2417] bg-[#2D2417] text-white"
-                      : "border-gray-200 bg-white hover:border-[#2D2417]"
-                  }`}
+                  className={`rounded-xl border p-4 text-center transition ${deliveryMethod === "Pickup"
+                    ? "border-[#2D2417] bg-[#2D2417] text-white"
+                    : "border-gray-200 bg-white hover:border-[#2D2417]"
+                    }`}
                 >
                   <Store size={25} className="mx-auto" />
 
                   <p className="mt-2 text-sm font-bold">Pickup</p>
 
                   <p
-                    className={`mt-1 text-[11px] ${
-                      deliveryMethod === "Pickup"
-                        ? "text-gray-300"
-                        : "text-gray-500"
-                    }`}
+                    className={`mt-1 text-[11px] ${deliveryMethod === "Pickup"
+                      ? "text-gray-300"
+                      : "text-gray-500"
+                      }`}
                   >
                     Pick up yourself
                   </p>
@@ -812,11 +810,10 @@ Total: $${finalGrandTotal.toFixed(2)}`,
                     <button
                       key={payment.name}
                       onClick={() => setPaymentMethod(payment.name)}
-                      className={`flex min-h-20 flex-col items-center justify-center rounded-xl border transition ${
-                        paymentMethod === payment.name
-                          ? "border-[#2D2417] bg-[#2D2417] text-white"
-                          : "border-gray-200 bg-white hover:border-[#2D2417]"
-                      }`}
+                      className={`flex min-h-20 flex-col items-center justify-center rounded-xl border transition ${paymentMethod === payment.name
+                        ? "border-[#2D2417] bg-[#2D2417] text-white"
+                        : "border-gray-200 bg-white hover:border-[#2D2417]"
+                        }`}
                     >
                       <Icon size={21} />
 

@@ -65,12 +65,12 @@ export default function AdminSettings() {
     }
 
     if (title === "Edit Profile") {
-      router.push("/admin/EditProfile");
+      router.push("/admin/profile");
       return;
     }
 
     if (title === "Security") {
-      router.push("/admin/Security");
+      router.push("/admin/security");
       return;
     }
 
@@ -80,12 +80,12 @@ export default function AdminSettings() {
     }
 
     if (title === "Order Settings") {
-      router.push("/admin/Orders");
+      router.push("/admin/orders");
       return;
     }
 
     if (title === "Store Information") {
-      router.push("/admin");
+      router.push("/admin/store");
       return;
     }
 

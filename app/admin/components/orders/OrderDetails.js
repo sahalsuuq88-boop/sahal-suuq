@@ -31,6 +31,10 @@ export function OrderDetails({ orderId }) {
           throw new Error("Order details not found.");
         }
 
+        console.log("ORDER ID:", orderData._id);
+        console.log("ORDER ITEMS:", orderData.orderItems);
+        console.log("FIRST ITEM:", orderData.orderItems?.[0]);
+
         setOrder(orderData);
       } catch (err) {
         console.error("Fetch order details error:", err);
@@ -85,14 +89,14 @@ export function OrderDetails({ orderId }) {
     typeof address === "string"
       ? address
       : [
-          address.street,
-          address.address,
-          address.city,
-          address.state,
-          address.country,
-        ]
-          .filter(Boolean)
-          .join(", ");
+        address.street,
+        address.address,
+        address.city,
+        address.state,
+        address.country,
+      ]
+        .filter(Boolean)
+        .join(", ");
 
   const items =
     order.orderItems ||
@@ -100,23 +104,36 @@ export function OrderDetails({ orderId }) {
     order.products ||
     [];
 
-  const getProductName = (item) =>
-    item.product?.name ||
-    item.product?.title ||
-    item.name ||
-    item.productName ||
-    "Product";
+
+  const getProductName = (item) => {
+    const product = item?.productId || item?.product || null;
+
+    return (
+      product?.name ||
+      product?.title ||
+      item?.name ||
+      item?.productName ||
+      "Product"
+    );
+  };
 
   const getQuantity = (item) =>
     Number(item.quantity ?? item.qty ?? 1);
 
-  const getPrice = (item) =>
-    Number(
-      item.price ??
-      item.product?.price ??
-      item.unitPrice ??
+  const getPrice = (item) => {
+    const product =
+      item?.productId ||
+      item?.product ||
+      null;
+
+    return Number(
+      item?.price ??
+      product?.price ??
+      item?.unitPrice ??
       0
     );
+  };
+
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -165,9 +182,19 @@ export function OrderDetails({ orderId }) {
             <div className="divide-y divide-gray-100">
               {items.map((item, index) => (
                 <div
-                  key={item._id || item.product?._id || index}
+                  key={
+                    item.productId?._id ||
+                    item.product?._id ||
+                    item._id ||
+                    index
+                  }
                   className="flex items-center justify-between gap-4 py-4"
                 >
+                  <img
+                    src={item.imageUrl || item.productId?.imageUrl || "/placeholder.png"}
+                    alt={getProductName(item)}
+                    className="h-16 w-16 rounded-lg border object-cover"
+                  />
                   <div>
                     <p className="text-sm font-semibold text-[#222]">
                       {getProductName(item)}

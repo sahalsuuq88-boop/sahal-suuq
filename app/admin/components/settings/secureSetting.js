@@ -53,10 +53,29 @@ export function SecuritySettings() {
         <div>
           <Label>Confirm Password</Label>
           <Input type="password" onChange={handleChange} />
-        </div>
+        </div><Input
+          id="currentPassword"
+          type="password"
+          value={password.currentPassword}
+          onChange={handleChange}
+        />
+
+        <Input
+          id="newPassword"
+          type="password"
+          value={password.newPassword}
+          onChange={handleChange}
+        />
+
+        <Input
+          id="confirmPassword"
+          type="password"
+          value={password.confirmPassword}
+          onChange={handleChange}
+        />
       </div>
 
-      <Button>Change Password</Button>
+      <Button onClick={handleSubmit}>Change Password</Button>
     </div>
   );
 }
