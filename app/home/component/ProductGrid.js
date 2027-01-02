@@ -80,7 +80,7 @@ export default function ProductGrid() {
           );
         });
 
-  const homeProducts = filteredProducts.slice(0, 4);
+  const homeProducts = filteredProducts.slice(0, 8);
 
   const handleWishlist = async (product) => {
     try {
