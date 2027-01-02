@@ -308,7 +308,7 @@ export default function Shop() {
                   Categories
                 </p>
 
-                <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                <div className="flex gap-2 overflow-x-auto py-1 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   <button
                     onClick={() =>
                       setCategoryFilter("All")
